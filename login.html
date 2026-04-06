@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - FinDash</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+    <main class="login-container">
+        <!-- Left Side: Login Form -->
+        <div class="login-form-section" id="form-section">
+            <div class="login-form-wrapper">
+                <div class="login-header">
+                    <h2>Hello Wassup!</h2>
+                    <p>Let's get started with your 30 days trial</p>
+                </div>
+
+                <form class="login-form" action="index.html">
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i class="ph ph-eye-slash toggle-password"></i>
+                    </div>
+
+                    <div class="recovery-link">
+                        <a href="#">Forgot Password</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary sign-in-btn">Sign In</button>
+                </form>
+
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" width="20">
+                    </button>
+                    <button class="social-btn">
+                        <i class="ph-fill ph-apple-logo"></i>
+                    </button>
+                    <button class="social-btn">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" alt="Facebook" width="20">
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Illustration/Image -->
+        <div class="login-image-section" id="image-section">
+            <div class="image-overlay">
+                <h3>Finally, all your work in one place.</h3>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="btn-left"><i class="ph ph-arrow-left"></i></button>
+                    <button class="slider-btn" id="btn-right"><i class="ph ph-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const btnLeft = document.getElementById('btn-left');
+        const btnRight = document.getElementById('btn-right');
+        const formSection = document.getElementById('form-section');
+        const imageSection = document.getElementById('image-section');
+
+        // Logic for left arrow: expand image section, shrink form section
+        btnLeft.addEventListener('click', () => {
+            formSection.style.flex = '0.3';
+            imageSection.style.flex = '1.7';
+        });
+
+        // Logic for right arrow: expand form section, shrink image section
+        btnRight.addEventListener('click', () => {
+            formSection.style.flex = '1.7';
+            imageSection.style.flex = '0.3';
+        });
+    </script>
+</body>
+</html>
